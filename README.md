@@ -1,46 +1,28 @@
 # tokemula-prompt-writer
 
-在任意项目中编写、修改或交接下一批任务提示词。沿用 `tokemula-prompt-writer` 名称，按当前项目的材料和授权确定工作范围。写作会话负责整理下一份完整、可复制的任务 Prompt；执行、验证和独立审计留给相应会话。
-
-目标模型由用户指定；未指定时使用“执行者”等中性称呼。不预设模型身份、版本或厂商，也不假设所有模型具备相同工具和上下文能力。
-
-这是用户工作流 Skill，并非 OpenAI 官方 Skill。
-
-## 工作方式
-
-- 根据当前目标、最新报告和已有授权确定下一批，保留最难的要求，明确使用场景、可核验的结果和停止边界。
-- 允许在授权内改进方法，保护现有定制、用户工作和数据，不恢复已取消任务。
-- 每批预算包含验证、独立审计和交接，最多两次上下文压缩。
-- 执行主 agent 为 `ultra` 时，由其自行拆分与协调，子代理承担具体工作；可并行部分并行，模型与推理强度按任务及实际工具能力选择。非 `ultra` 沿用正常流程，与 Prompt writer 档位无关。
-- 主 agent 和每个子代理的单个执行会话都最多两次压缩；复用已有实现和有效证据，避免过度推理、过度测试及无关扩展。
-- 执行者完成后停止修改待审材料，再自动独审。修复后验证并复审最终版本，必要条件不满足时标记 `INCOMPLETE`。
-
-两次压缩预算和自动独立审计是本工作流约定。使用前需有当前任务材料；Skill 不包含项目源码、私有交接或运行凭据。
-
-## 安装
-
-将仓库克隆到 Codex Skills 目录；若设置了 `CODEX_HOME`，使用对应的 `skills` 目录：
-
-```sh
-git clone https://github.com/Smarpi-clever/tokemula-prompt-writer.git ~/.codex/skills/tokemula-prompt-writer
-```
-
-已有本地 `tokemula-astra-prompts` 时，先比较版本，避免同时启用两份同用途 Skill。此仓库不自动改动已有安装或 Codex 配置。
+在任何项目中编写、修改或交接任务 Prompt，包括根据最新执行报告续写下一批。写作会话只交付一份完整可复制的 Prompt，不执行其中的任务或提前派审。保留原目标、真实缺口和授权；目标模型由用户指定，未指定时用中性称呼。
 
 ## 使用
 
-支持跨项目自动调用，也可按下面的方式点名使用。只执行任务、对比或审计时无需加载写作资料。
+安装后可自动匹配写作请求，也可在 Codex 点名调用：
 
 ```text
-使用 $tokemula-prompt-writer。此会话只负责写 Prompt。
-根据我提供的最新报告、任务入口和已有授权，写出下一批完整可复制的任务 Prompt。
-按我指定的目标模型与实际工具能力组织内容；未指定模型时使用中性执行者称呼。
+使用 $tokemula-prompt-writer。根据最新报告和已有授权，
+为执行者写一份可直接复制的下一批任务 Prompt。
 ```
 
-入口是 [SKILL.md](SKILL.md)，首次写作前阅读 [Prompt 写作原则](references/prompt-writing-principles.md)。交接给新写作会话时提供安装后的实际路径。
+入口是 [SKILL.md](SKILL.md)。每个新写作会话首次编写前，按 [写作原则](references/prompt-writing-principles.md) 阅读两篇指定官方原文；同会话复用。只执行、调查或审计时不需要加载这些资料。
 
-## 参考与发布内容
+分批、每个执行会话的压缩预算、断点和独审规则在入口统一维护。仅执行主 Agent 确认为 Ultra 时读取 [调度要点](references/ultra.md)。非 Ultra 正常执行；档位未知时保留简短条件分支。交给执行者的 Prompt 自包含，不要求对方能访问本技能。
 
-参考来源见 [Prompt 写作原则](references/prompt-writing-principles.md#来源)。文章名称只用于来源归属，不限制本 Skill 的目标模型。本仓库仅保留独立摘要和来源链接，不再分发第三方文章全文。
+## 安装与更新
 
-本次公开发布未添加开源许可证；公开可见不等于授予开源许可。
+正式维护源是 [GitHub 主分支](https://github.com/Smarpi-clever/tokemula-prompt-writer)。首次安装到空的 Codex 用户技能路径：
+
+```sh
+git clone https://github.com/Smarpi-clever/tokemula-prompt-writer.git "${CODEX_HOME:-$HOME/.codex}/skills/tokemula-prompt-writer"
+```
+
+已有安装时先核对当前来源、未提交修改和宿主元数据，不重复安装或启用旧的同用途入口。使用 CC Switch 等同步工具时，先更新它管理的源目录，再同步到客户端，避免旧副本覆盖新版。更新云端已有技能时替换正文和完整引用资料，保留宿主专有的图标和产品设置。安装不会自动改变其他客户端或云端副本。
+
+这是用户工作流，不是 OpenAI 官方 Skill。仓库只提供独立编写的指导和来源链接，不分发第三方文章全文。公开可见不等于授予开源许可。
