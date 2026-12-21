@@ -1,7 +1,7 @@
 interface:
   display_name: "Prompt Writer"
-  short_description: "编写和交接可直接执行的分批任务提示词，明确目标、权限、验收和独立审计"
-  default_prompt: "使用 $tokemula-prompt-writer，根据当前目标、最新报告与已有授权，写一份可直接复制的下一批任务提示词。"
+  short_description: "依据 OpenAI 的 GPT-6 系列官方指南编写和修改提示词"
+  default_prompt: "使用 $tokemula-prompt-writer，把我的需求写成清晰的提示词。"
 
 policy:
   allow_implicit_invocation: true
